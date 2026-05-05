@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GreenFresh Vegetables</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: #f5f9f5;
+    color: #333;
+}
+
+header {
+    background: #4a7c59;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+.hero {
+    text-align: center;
+    padding: 40px 20px;
+    background: #e8f5e9;
+}
+
+.banner {
+    text-align: center;
+    margin: 20px;
+    padding: 15px;
+    background: #dcedc8;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+.vegetables-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    padding: 30px;
+}
+
+.veg-card {
+    background: white;
+    border-radius: 12px;
+    padding: 15px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: 0.3s;
+}
+
+.veg-card:hover {
+    transform: translateY(-5px);
+}
+
+.veg-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    transition: 0.3s;
+}
+
+.veg-card:hover img {
+    transform: scale(1.05);
+}
+
+.price {
+    font-size: 18px;
+    color: green;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.btn {
+    display: inline-block;
+    padding: 8px 15px;
+    background: green;
+    color: white;
+    border-radius: 5px;
+    text-decoration: none;
+}
+
+.btn:hover {
+    background: darkgreen;
+}
+
+footer {
+    background: #2e5e4a;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<a href="cartpage.html" style="color:white; text-decoration:none;">🛒 View Cart</a>
+    <h1>GreenFresh Vegetables 🌱</h1>
+    <p>Fresh from our farm to your table</p>
+</header>
+
+<section class="hero">
+    <h2>Fresh, Organic & Delicious</h2>
+    <p>We provide best quality vegetables directly from farms.</p>
+</section>
+
+<div class="banner">
+    🌞 Today's Special: 20% OFF Organic Carrots!
+</div>
+
+<section class="vegetables-grid">
+
+<div class="veg-card">
+<img src="https://upload.wikimedia.org/wikipedia/commons/8/88/Bright_red_tomato_and_cross_section02.jpg">
+<h3>Tomatoes 🍅</h3>
+<p>Fresh and juicy tomatoes</p>
+<div class="price">₹40/kg</div>
+<a href="#" class="btn">Add to Cart</a>
+</div>
+
+<div class="veg-card">
+ <img src="https://upload.wikimedia.org/wikipedia/commons/a/a2/Vegetable-Carrot-Bundle-wStalks.jpg">
+<h3>Carrots 🥕</h3>
+<p>Healthy and crunchy carrots</p>
+<div class="price">₹50/kg</div>
+<a href="#" class="btn">Add to Cart</a>
+</div>
+
+<div class="veg-card">
+ <img src="https://upload.wikimedia.org/wikipedia/commons/3/37/Spinacia_oleracea_Spinazie_bloeiend.jpg">
+<h3>Spinach 🥬</h3>
+<p>Green and fresh spinach</p>
+<div class="price">₹60/bunch</div>
+<a href="#" class="btn">Add to Cart</a>
+</div>
+
+<div class="veg-card">
+<img src="https://upload.wikimedia.org/wikipedia/commons/0/03/Broccoli_and_cross_section_edit.jpg">
+<h3>Broccoli 🥦</h3>
+<p>Rich in vitamins and fiber</p>
+<div class="price">₹70/head</div>
+<a href="#" class="btn">Add to Cart</a>
+</div>
+
+<div class="veg-card">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/f/fd/Piper_nigrum_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-107.jpg">
+<h3>Peppers 🌶️</h3>
+<p>Colorful and tasty peppers</p>
+<div class="price">₹75 each</div>
+<a href="#" class="btn">Add to Cart</a>
+</div>
+
+<div class="veg-card">
+<img src="https://upload.wikimedia.org/wikipedia/commons/2/25/Onion_on_White.JPG">
+<h3>Onions 🧅</h3>
+<p>Essential for every dish</p>
+<div class="price">₹80/kg</div>
+<a href="#" class="btn">Add to Cart</a>
+</div>
+
+</section>
+
+<footer>
+    <p>© 2026 GreenFresh Vegetables</p>
+</footer>
+
+ <script>
+document.querySelectorAll('.btn').forEach(btn => {
+    btn.addEventListener('click', function(e) {
+        e.preventDefault();
+
+        let name = this.parentElement.querySelector("h3").innerText;
+        let price = this.parentElement.querySelector(".price").innerText;
+
+        let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+        cart.push({ name, price });
+
+        localStorage.setItem("cart", JSON.stringify(cart));
+
+        alert(name + " added to cart!");
+    });
+});
+</script>
+
+</body>
+</html>

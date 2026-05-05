@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Cart</title>
+
+<style>
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #f5f9f5;
+    padding: 20px;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.cart-container {
+    max-width: 600px;
+    margin: auto;
+}
+
+.cart-item {
+    background: white;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+}
+
+button {
+    background: red;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Your Cart 🛒</h1>
+
+<div class="cart-container" id="cart"></div>
+
+<h2 id="total" style="text-align:center;"></h2>
+
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+let cartContainer = document.getElementById("cart");
+let total = 0;
+
+function renderCart() {
+    cartContainer.innerHTML = "";
+    total = 0;
+
+    cart.forEach((item, index) => {
+        let priceNumber = parseInt(item.price.replace(/[^\d]/g, ""));
+        total += priceNumber;
+
+        let div = document.createElement("div");
+        div.classList.add("cart-item");
+
+        div.innerHTML = `
+            <span>${item.name} - ${item.price}</span>
+            <button onclick="removeItem(${index})">Remove</button>
+        `;
+
+        cartContainer.appendChild(div);
+    });
+
+    document.getElementById("total").innerText = "Total: ₹" + total;
+}
+
+function removeItem(index) {
+    cart.splice(index, 1);
+    localStorage.setItem("cart", JSON.stringify(cart));
+    renderCart();
+}
+
+renderCart();
+</script>
+
+</body>
+</html>
